@@ -1,6 +1,6 @@
 # opencharly-arch
 
-Arch Linux packaging for [opencharly](https://github.com/opencharly/charly) — the hive coding tool for you and your agents (`charly`).
+Arch Linux packaging for [opencharly](https://github.com/opencharly/charly), the `charly` CLI.
 
 ## Install
 
