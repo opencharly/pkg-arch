@@ -2,7 +2,7 @@
 pkgname=opencharly-git
 pkgver=2026.266.1710
 pkgrel=1
-pkgdesc="OpenCharly CLI — The hive coding tool for you and your agents: compose, build, deploy, and evaluate boxes from configurable candies"
+pkgdesc="OpenCharly CLI: compose, build, deploy, and evaluate boxes from configurable candies"
 arch=('x86_64')
 url="https://github.com/opencharly/charly"
 license=('MIT')
