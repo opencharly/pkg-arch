@@ -2,19 +2,17 @@
 
 Arch Linux packaging for the `charly` CLI. The repo owns the `opencharly-git`
 `PKGBUILD` (the package is LOCAL-ONLY — not published to the AUR). The package
-builds the `charly` binary + its welded command plugins from the release and
-installs it system-wide.
+builds the one `charly` binary, which carries its built-in plugins, from
+charly's newest source and installs it system-wide.
 
 Canonical files:
 
-- `PKGBUILD` — the `opencharly-git` package recipe (`pkgver()` derives the CalVer
-  from the HEAD commit via `calver.sh`; `depends`/`optdepends` carry every
-  runtime OS dependency).
-- `calver.sh` — the shared CalVer stamp (`YYYY.DDD.HHMM`, UTC) used by `pkgver()`
-  and the build `ldflags`.
+- `PKGBUILD` — the `opencharly-git` package recipe. The version comes from
+  `scripts/calver.sh` of opencharly/charly; `depends`/`optdepends` carry every
+  runtime OS dependency.
 - `opencharly-git.install` — the pacman install hooks.
-- `test-build-path.sh`, `test-depends.sh` — the repo-local gates for the
-  post-cutover `build()` layout and the mandatory containerd engine-stack depends.
+- `test-build.sh` — builds the package and checks what is in it.
+- `test-depends.sh` — the containerd engine stack is in `depends`.
 - `README.md` — user overview only; never agent guidance.
 
 ## Load these skills first (R0)
@@ -26,10 +24,9 @@ Canonical files:
 
 ## Build / validate / test
 
-- `makepkg -si` — build and install the package locally (resolves the AUR-only
-  deps via an AUR helper).
-- `bash test-build-path.sh` — asserts the PKGBUILD uses the post-cutover layout
-  (standalone plugin repos at their tags, no `opencharly-sdk` submodule source).
+- `makepkg -si` — build and install the package locally.
+- `bash test-build.sh` — builds the package without installing it, and checks that
+  the package and its `charly` have the same version.
 - `bash test-depends.sh` — asserts the containerd engine stack (`nerdctl`,
   `cni-plugins`, `rootlesskit`, `buildkit`) is in `depends`.
 - The merge gate is the **org-wide** `charly/pr-validator` (required check
@@ -42,8 +39,8 @@ Canonical files:
   (or `optdepends` for the engine/AUR/GPU situational tools). A dependency added
   only to the charly candy's `packaging:` section, or only installed by hand, is
   not sufficient — the package must install cleanly on a fresh host.
-- The package version mirrors `charly version`; keep the `calver.sh` derivation
-  as the single source (shared with the bootstrap build).
+- The package version is `charly version`: both come from `scripts/calver.sh` of
+  opencharly/charly, and this repository keeps no copy.
 
 ## Landing
 

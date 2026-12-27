@@ -4,48 +4,36 @@ Arch Linux packaging for [opencharly](https://github.com/opencharly/charly), the
 
 ## Install
 
-`opencharly-git` is LOCAL-ONLY — it is NOT published to the AUR, so there is no
-`yay -S opencharly-git`. Build it from this PKGBUILD directly:
+The package `opencharly-git` builds charly from its newest source. It is not in the AUR, so build it from
+this repository, as a normal user, not as root:
 
 ```bash
+sudo pacman -Syu --needed base-devel git
+git clone https://github.com/opencharly/pkg-arch.git
+cd pkg-arch
 makepkg -si
 ```
 
-`makepkg -si` resolves the AUR-only mandatory deps (`cloudflared-bin`,
-`gvisor-tap-vsock`) via an AUR helper, or pre-install them first — see the
-`makedepends`/AUR notes in the PKGBUILD. From a full opencharly checkout, the
-equivalent one-liner is `cd pkg-arch && makepkg -si`. There is no repo-root task
-that installs the pacman package for you: `./scripts/bootstrap-charly.sh` builds
-the per-worktree dev binary (CalVer-stamped, never installed to the host), so
-`makepkg -si` (either form above) is the system install.
+`makepkg` installs everything the package needs. It leaves out the optional packages, which `PKGBUILD` lists
+with what each is for (`optdepends`). Two of them are only in the AUR. An AUR helper such as
+[yay](https://github.com/Jguer/yay) installs them, for example `yay -S cloudflared-bin`:
+
+| Package | You need it for |
+|---|---|
+| `cloudflared-bin` | Cloudflare tunnels |
+| `gvisor-tap-vsock` | the network of `podman machine` |
+
+To update charly, run `makepkg -si` in the same directory again: it fetches the newest source.
 
 ## Verify
 
 ```bash
-charly version    # Prints CalVer timestamp (e.g. 2026.84.1241)
-charly doctor     # Checks host dependencies
+charly version    # prints the version, for example 2026.361.0213
 ```
 
-## Runtime dependencies
-
-All runtime dependencies are optional — `charly` gracefully degrades when they are absent.
-
-| Package | Purpose |
-|---------|---------|
-| `docker` or `podman` | Container engine for building and running images |
-| `libsecret` | System keyring for credential storage (GNOME/KDE Wallet) |
-| `gocryptfs` | Encrypted volume support (`charly config mount/unmount`) |
-| `tailscale` | Tunnel support for deployed services |
-| `qemu-full` | VM backend support (`charly vm`) |
-| `libvirt` | libvirt VM backend (`charly vm`) |
+[opencharly.ai](https://opencharly.ai) shows what to do next.
 
 ## Versioning
 
-The package version mirrors the `charly version` CalVer format (`YYYY.DDD.HHMM`) derived from the last commit date. Running `charly version` after install will print the same version that pacman shows in `pacman -Q opencharly-git`.
-
-## AUR
-
-This package is maintained in the
-[opencharly/pkg-arch](https://github.com/opencharly/pkg-arch) repository. It is
-LOCAL-ONLY, as noted above — it is not currently published to, or mirrored on,
-the AUR.
+The version is the date and time (UTC) of charly's newest commit when you built it: the year, the day of the
+year, and the hour and minute. `charly version` and `pacman -Q opencharly-git` print the same one.
