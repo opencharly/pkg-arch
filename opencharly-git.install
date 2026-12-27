@@ -17,7 +17,7 @@ post_install() {
         echo ">>> NOTE: run 'sudo usermod -aG docker,libvirt \$USER' to enable rootless container/libvirt access."
     fi
 
-    echo ">>> opencharly-git installed. Run 'charly doctor' to verify all subsystems."
+    echo ">>> opencharly-git installed. Run 'charly --help' to see its commands."
 }
 
 post_upgrade() {
